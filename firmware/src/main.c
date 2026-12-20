@@ -12,7 +12,7 @@ int main(void)
     MX_GPIO_Init();
     SystemClock_Config();
     MX_USART1_UART_Init();
-    console_printf("\r\nRT-Spark | Room monitor | %lu Hz | FreeRTOS %s\r\n",
+    console_printf("\r\nRT-Spark | BenchWatch | %lu Hz | FreeRTOS %s\r\n",
                    (unsigned long)SystemCoreClock, tskKERNEL_VERSION_NUMBER);
     MX_FSMC_Init();
     uint16_t panel = lcd_init();
