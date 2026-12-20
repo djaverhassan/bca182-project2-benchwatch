@@ -1,7 +1,7 @@
 {
   "build": {
     "cpu": "cortex-m4",
-    "extra_flags": "-DSTM32F4 -DSTM32F407xx -DSTM32F40_41xxx",
+    "extra_flags": "-DSTM32F4 -DSTM32F407xx -DSTM32F40_41xxx -DHSE_VALUE=8000000U",
     "f_cpu": "168000000L",
     "mcu": "stm32f407zgt6",
     "product_line": "STM32F407xx"

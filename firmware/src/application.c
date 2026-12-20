@@ -113,6 +113,8 @@ static void display_task(void *arg)
         snprintf(line,sizeof line,"WiFi %s valid=%02x",network_name(net),s.valid); row(176,line,LCD_WHITE);
         row(200,"LEFT off | RIGHT toggle",LCD_GRAY);
         bool matrix_ok=matrix_status(s.valid!=ALL_READINGS || s.moved);
+        uint32_t rtc_s=0; bool rtc_ok=rtc_seconds(&rtc_s);
+        console_printf("rtc_running=%u rtc_unsynced_seconds=%lu output_on=%u local_lock=%u\r\n",rtc_ok,(unsigned long)rtc_s,actual,locked);
         console_printf("matrix_dma=%u ir_edges=%lu card_present=%u up=%u down=%u\r\n",matrix_ok,(unsigned long)ir_edges(),card_present(),HAL_GPIO_ReadPin(GPIOC,GPIO_PIN_5)==GPIO_PIN_RESET,HAL_GPIO_ReadPin(GPIOC,GPIO_PIN_1)==GPIO_PIN_RESET);
         console_printf("sample=%lu ms=%lu valid=%02x T10=%d RH10=%u light=%u prox=%u\r\n",(unsigned long)s.sequence,(unsigned long)s.ms,s.valid,s.temp_dC,s.humidity_dPct,s.lux,s.proximity);
         console_printf("accel_mg=%d,%d,%d gyro_dps10=%d,%d,%d events=%lu\r\n",s.x_mg,s.y_mg,s.z_mg,s.gx_dps10,s.gy_dps10,s.gz_dps10,(unsigned long)s.motion_events);

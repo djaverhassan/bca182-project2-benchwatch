@@ -9,6 +9,16 @@
 static DMA_HandleTypeDef matrix_dma;
 static uint32_t waveform[19*24*3];
 static volatile uint32_t ir_count;
+static RTC_HandleTypeDef rtc;
+static bool rtc_ready;
+bool rtc_seconds(uint32_t *seconds)
+{
+    RTC_TimeTypeDef t; RTC_DateTypeDef d;
+    if (!rtc_ready || HAL_RTC_GetTime(&rtc,&t,RTC_FORMAT_BIN)!=HAL_OK ||
+        HAL_RTC_GetDate(&rtc,&d,RTC_FORMAT_BIN)!=HAL_OK) return false;
+    *seconds=t.Hours*3600U+t.Minutes*60U+t.Seconds;
+    return true;
+}
 void EXTI9_5_IRQHandler(void)
 {
     if (__HAL_GPIO_EXTI_GET_IT(GPIO_PIN_8)) {
@@ -42,6 +52,26 @@ void peripherals_init(void)
     matrix_dma.Init.FIFOMode=DMA_FIFOMODE_DISABLE;
     if (HAL_DMA_Init(&matrix_dma)!=HAL_OK) Error_Handler();
     TIM1->PSC=0; TIM1->ARR=69; TIM1->EGR=TIM_EGR_UG;
+    /* LSE-backed time-of-day counter, explicitly NOT synchronized UTC. Avoid
+     * resetting an already configured backup domain or erasing its registers. */
+    __HAL_RCC_PWR_CLK_ENABLE(); HAL_PWR_EnableBkUpAccess();
+    bool fresh=(RCC->BDCR&RCC_BDCR_RTCEN)==0;
+    RCC_OscInitTypeDef osc={.OscillatorType=RCC_OSCILLATORTYPE_LSE,.LSEState=RCC_LSE_ON};
+    if (HAL_RCC_OscConfig(&osc)==HAL_OK) {
+        RCC_PeriphCLKInitTypeDef clk={.PeriphClockSelection=RCC_PERIPHCLK_RTC,.RTCClockSelection=RCC_RTCCLKSOURCE_LSE};
+        if (fresh && HAL_RCCEx_PeriphCLKConfig(&clk)!=HAL_OK) return;
+        __HAL_RCC_RTC_ENABLE();
+        rtc.Instance=RTC; rtc.Init.HourFormat=RTC_HOURFORMAT_24;
+        rtc.Init.AsynchPrediv=127; rtc.Init.SynchPrediv=255;
+        rtc.Init.OutPut=RTC_OUTPUT_DISABLE; rtc.Init.OutPutPolarity=RTC_OUTPUT_POLARITY_HIGH;
+        rtc.Init.OutPutType=RTC_OUTPUT_TYPE_OPENDRAIN;
+        rtc_ready=HAL_RTC_Init(&rtc)==HAL_OK;
+        if (rtc_ready && fresh) {
+            RTC_TimeTypeDef t={0};
+            RTC_DateTypeDef d={.WeekDay=RTC_WEEKDAY_SATURDAY,.Month=RTC_MONTH_JANUARY,.Date=1,.Year=0};
+            rtc_ready=HAL_RTC_SetTime(&rtc,&t,RTC_FORMAT_BIN)==HAL_OK && HAL_RTC_SetDate(&rtc,&d,RTC_FORMAT_BIN)==HAL_OK;
+        }
+    }
 }
 bool matrix_status(bool alarm)
 {

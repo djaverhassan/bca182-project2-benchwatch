@@ -1,0 +1,40 @@
+
+RT-Spark | BenchWatch | 168000000 Hz | FreeRTOS V11.1.0
+LCD ID=0x81b3
+AHT model=21 boot=0a0b6141bc2ba961; no wall clock; LED defaults OFF
+wifi=Probe stack_words=1244 tx_drops=0
+rtc_running=1 rtc_unsynced_seconds=216 output_on=0 local_lock=0
+matrix_dma=1 ir_edges=0 card_present=0 up=0 down=0
+sample=0 ms=0 valid=00 T10=0 RH10=0 light=0 prox=0
+accel_mg=0,0,0 gyro_dps10=0,0,0 events=0
+heap_min=10984 sensor_stack=700 control_stack=831 late_ms=0 cmd_drops=0
+ICM addr=68 id=af accel_config=00 gyro_config=00 pwr2=00
+SPI flash JEDEC=ef4017 hal=0 RTCEN=1 LSERDY=1
+RW007 stage1 00 00 00 00 magic=00000000
+RW007 firmware=RW007_2.1.0-a7a0d089-57
+wifi=Local stack_words=1116 tx_drops=0
+rtc_running=1 rtc_unsynced_seconds=218 output_on=0 local_lock=0
+matrix_dma=1 ir_edges=0 card_present=0 up=0 down=0
+sample=8 ms=1752 valid=0f T10=299 RH10=795 light=0 prox=5
+accel_mg=-43,124,1524 gyro_dps10=-8,10,2 events=0
+heap_min=10984 sensor_stack=620 control_stack=831 late_ms=0 cmd_drops=0
+rtc_running=1 rtc_unsynced_seconds=220 output_on=0 local_lock=0
+matrix_dma=1 ir_edges=0 card_present=0 up=0 down=0
+sample=17 ms=4090 valid=0f T10=299 RH10=795 light=0 prox=0
+accel_mg=-42,121,1528 gyro_dps10=-10,10,3 events=0
+heap_min=10984 sensor_stack=620 control_stack=831 late_ms=0 cmd_drops=0
+rtc_running=1 rtc_unsynced_seconds=222 output_on=0 local_lock=0
+matrix_dma=1 ir_edges=0 card_present=0 up=0 down=0
+sample=25 ms=6090 valid=0f T10=299 RH10=795 light=0 prox=0
+accel_mg=-44,128,1529 gyro_dps10=-9,10,2 events=0
+heap_min=10984 sensor_stack=620 control_stack=831 late_ms=0 cmd_drops=0
+rtc_running=1 rtc_unsynced_seconds=224 output_on=0 local_lock=0
+matrix_dma=1 ir_edges=0 card_present=0 up=0 down=0
+sample=33 ms=8090 valid=0f T10=299 RH10=795 light=0 prox=1
+accel_mg=-42,123,1520 gyro_dps10=-9,9,3 events=0
+heap_min=10984 sensor_stack=620 control_stack=831 late_ms=0 cmd_drops=0
+rtc_running=1 rtc_unsynced_seconds=226 output_on=0 local_lock=0
+matrix_dma=1 ir_edges=0 card_present=0 up=0 down=0
+sample=41 ms=10090 valid=0f T10=299 RH10=795 light=0 prox=0
+accel_mg=-41,124,1518 gyro_dps10=-9,10,2 events=0
+heap_min=10984 sensor_stack=620 control_stack=831 late_ms=0 cmd_drops=0

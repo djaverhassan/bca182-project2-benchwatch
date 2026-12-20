@@ -1,0 +1,12 @@
+sample=349 ms=87002 valid=0f T10=300 RH10=799 light=0 prox=13
+accel_mg=-44,125,1529 gyro_dps10=-8,10,3 events=0
+heap_min=10984 sensor_stack=688 control_stack=831 late_ms=0 cmd_drops=0
+sample=357 ms=89002 valid=0f T10=300 RH10=800 light=0 prox=9
+accel_mg=-42,126,1518 gyro_dps10=-9,10,2 events=0
+heap_min=10984 sensor_stack=688 control_stack=831 late_ms=0 cmd_drops=0
+sample=365 ms=91002 valid=0f T10=300 RH10=800 light=0 prox=9
+accel_mg=-44,119,1526 gyro_dps10=-9,11,2 events=0
+heap_min=10984 sensor_stack=688 control_stack=831 late_ms=0 cmd_drops=0
+sample=374 ms=93252 valid=0f T10=300 RH10=800 light=0 prox=0
+accel_mg=-46,121,1520 gyro_dps10=-9,11,2 events=0
+heap_min=10984 sensor_stack=688 control_stack=831 late_ms=0 cmd_drops=0

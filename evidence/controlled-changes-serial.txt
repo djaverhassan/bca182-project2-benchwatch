@@ -1,0 +1,138 @@
+sample=616 ms=153752 valid=0f T10=300 RH10=798 light=0 prox=0
+accel_mg=-43,126,1517 gyro_dps10=-9,10,3 events=0
+heap_min=10984 sensor_stack=688 control_stack=831 late_ms=0 cmd_drops=0
+sample=625 ms=156090 valid=0f T10=300 RH10=797 light=0 prox=0
+accel_mg=-45,126,1523 gyro_dps10=-9,10,2 events=0
+heap_min=10984 sensor_stack=688 control_stack=831 late_ms=0 cmd_drops=0
+sample=633 ms=158090 valid=0f T10=300 RH10=798 light=0 prox=0
+accel_mg=-41,124,1523 gyro_dps10=-9,11,3 events=0
+heap_min=10984 sensor_stack=688 control_stack=831 late_ms=0 cmd_drops=0
+sample=641 ms=160090 valid=0f T10=300 RH10=797 light=0 prox=0
+accel_mg=-44,124,1519 gyro_dps10=-8,10,3 events=0
+heap_min=10984 sensor_stack=688 control_stack=831 late_ms=0 cmd_drops=0
+wifi=Probe stack_words=1140 tx_drops=0
+RW007 command 0 timed out or failed
+wifi=Radio? stack_words=1140 tx_drops=0
+sample=649 ms=162090 valid=0f T10=301 RH10=797 light=0 prox=1
+accel_mg=-43,123,1524 gyro_dps10=-9,10,3 events=0
+heap_min=10984 sensor_stack=688 control_stack=831 late_ms=0 cmd_drops=0
+sample=657 ms=164090 valid=0f T10=300 RH10=797 light=0 prox=0
+accel_mg=-47,124,1518 gyro_dps10=-9,10,3 events=0
+heap_min=10984 sensor_stack=688 control_stack=831 late_ms=0 cmd_drops=0
+sample=666 ms=166252 valid=0f T10=300 RH10=797 light=0 prox=8
+accel_mg=-44,124,1522 gyro_dps10=-9,10,2 events=0
+heap_min=10984 sensor_stack=688 control_stack=831 late_ms=0 cmd_drops=0
+sample=674 ms=168252 valid=0f T10=300 RH10=797 light=0 prox=9
+accel_mg=-47,125,1523 gyro_dps10=-9,10,2 events=0
+heap_min=10984 sensor_stack=688 control_stack=831 late_ms=0 cmd_drops=0
+sample=682 ms=170252 valid=0f T10=300 RH10=797 light=0 prox=5
+accel_mg=-44,119,1517 gyro_dps10=-8,11,3 events=0
+heap_min=10984 sensor_stack=688 control_stack=831 late_ms=0 cmd_drops=0
+sample=690 ms=172252 valid=0f T10=300 RH10=796 light=0 prox=0
+accel_mg=-40,124,1524 gyro_dps10=-10,11,3 events=0
+heap_min=10984 sensor_stack=688 control_stack=831 late_ms=0 cmd_drops=0
+sample=698 ms=174252 valid=0f T10=300 RH10=797 light=0 prox=0
+accel_mg=-45,126,1522 gyro_dps10=-8,10,2 events=0
+heap_min=10984 sensor_stack=688 control_stack=831 late_ms=0 cmd_drops=0
+sample=706 ms=176252 valid=0f T10=300 RH10=797 light=0 prox=0
+accel_mg=-45,124,1520 gyro_dps10=-9,10,2 events=0
+heap_min=10984 sensor_stack=688 control_stack=831 late_ms=0 cmd_drops=0
+sample=714 ms=178252 valid=0f T10=300 RH10=797 light=0 prox=5
+accel_mg=-44,128,1519 gyro_dps10=-8,10,2 events=0
+heap_min=10984 sensor_stack=688 control_stack=831 late_ms=0 cmd_drops=0
+sample=722 ms=180252 valid=0f T10=300 RH10=797 light=0 prox=4
+accel_mg=-42,126,1516 gyro_dps10=-9,11,2 events=0
+heap_min=10984 sensor_stack=688 control_stack=831 late_ms=0 cmd_drops=0
+sample=730 ms=182252 valid=0f T10=300 RH10=797 light=0 prox=10
+accel_mg=-44,123,1524 gyro_dps10=-9,10,2 events=0
+heap_min=10984 sensor_stack=688 control_stack=831 late_ms=0 cmd_drops=0
+sample=738 ms=184252 valid=0f T10=300 RH10=798 light=0 prox=4
+accel_mg=-41,125,1520 gyro_dps10=-9,10,3 events=0
+heap_min=10984 sensor_stack=688 control_stack=831 late_ms=0 cmd_drops=0
+sample=747 ms=186502 valid=0f T10=300 RH10=797 light=0 prox=9
+accel_mg=-43,122,1519 gyro_dps10=-9,10,2 events=0
+heap_min=10984 sensor_stack=688 control_stack=831 late_ms=0 cmd_drops=0
+sample=755 ms=188502 valid=0f T10=300 RH10=798 light=0 prox=0
+accel_mg=-46,125,1526 gyro_dps10=-9,10,2 events=0
+heap_min=10984 sensor_stack=688 control_stack=831 late_ms=0 cmd_drops=0
+sample=763 ms=190502 valid=0f T10=300 RH10=797 light=0 prox=8
+accel_mg=-44,126,1519 gyro_dps10=-9,10,3 events=0
+heap_min=10984 sensor_stack=688 control_stack=831 late_ms=0 cmd_drops=0
+sample=771 ms=192502 valid=0f T10=300 RH10=798 light=0 prox=0
+accel_mg=-45,127,1514 gyro_dps10=-9,10,3 events=0
+heap_min=10984 sensor_stack=688 control_stack=831 late_ms=0 cmd_drops=0
+sample=779 ms=194502 valid=0f T10=300 RH10=798 light=0 prox=10
+accel_mg=-43,123,1517 gyro_dps10=-9,10,2 events=0
+heap_min=10984 sensor_stack=688 control_stack=831 late_ms=0 cmd_drops=0
+sample=787 ms=196502 valid=0f T10=300 RH10=798 light=0 prox=0
+accel_mg=-41,122,1517 gyro_dps10=-8,10,2 events=0
+heap_min=10984 sensor_stack=688 control_stack=831 late_ms=0 cmd_drops=0
+sample=795 ms=198502 valid=0f T10=300 RH10=798 light=0 prox=0
+accel_mg=-47,127,1520 gyro_dps10=-8,10,3 events=0
+heap_min=10984 sensor_stack=688 control_stack=831 late_ms=0 cmd_drops=0
+sample=803 ms=200502 valid=0f T10=300 RH10=799 light=0 prox=4
+accel_mg=-45,125,1520 gyro_dps10=-8,10,2 events=0
+heap_min=10984 sensor_stack=688 control_stack=831 late_ms=0 cmd_drops=0
+wifi=Probe stack_words=1140 tx_drops=0
+sample=811 ms=202502 valid=0f T10=300 RH10=799 light=0 prox=13
+accel_mg=-42,125,1522 gyro_dps10=-9,11,2 events=0
+heap_min=10984 sensor_stack=688 control_stack=831 late_ms=0 cmd_drops=0
+RW007 command 0 timed out or failed
+wifi=Radio? stack_words=1140 tx_drops=0
+sample=820 ms=204752 valid=0f T10=300 RH10=798 light=0 prox=10
+accel_mg=-46,123,1519 gyro_dps10=-9,10,2 events=0
+heap_min=10984 sensor_stack=688 control_stack=831 late_ms=0 cmd_drops=0
+sample=828 ms=206752 valid=0f T10=300 RH10=798 light=0 prox=0
+accel_mg=-47,127,1518 gyro_dps10=-9,11,2 events=0
+heap_min=10984 sensor_stack=688 control_stack=831 late_ms=0 cmd_drops=0
+sample=836 ms=208752 valid=0f T10=300 RH10=798 light=0 prox=0
+accel_mg=-40,129,1524 gyro_dps10=-9,10,2 events=0
+heap_min=10984 sensor_stack=688 control_stack=831 late_ms=0 cmd_drops=0
+sample=844 ms=210752 valid=0f T10=300 RH10=799 light=0 prox=9
+accel_mg=-41,125,1520 gyro_dps10=-9,10,2 events=0
+heap_min=10984 sensor_stack=688 control_stack=831 late_ms=0 cmd_drops=0
+sample=852 ms=212752 valid=0f T10=300 RH10=799 light=0 prox=3
+accel_mg=-41,123,1521 gyro_dps10=-9,10,2 events=0
+heap_min=10984 sensor_stack=688 control_stack=831 late_ms=0 cmd_drops=0
+sample=860 ms=214752 valid=0f T10=300 RH10=799 light=0 prox=0
+accel_mg=-47,127,1527 gyro_dps10=-9,10,2 events=0
+heap_min=10984 sensor_stack=688 control_stack=831 late_ms=0 cmd_drops=0
+sample=868 ms=216752 valid=0f T10=300 RH10=798 light=0 prox=0
+accel_mg=-43,124,1522 gyro_dps10=-9,10,2 events=0
+heap_min=10984 sensor_stack=688 control_stack=831 late_ms=0 cmd_drops=0
+sample=876 ms=218752 valid=0f T10=300 RH10=798 light=0 prox=0
+accel_mg=-47,120,1516 gyro_dps10=-9,10,2 events=0
+heap_min=10984 sensor_stack=688 control_stack=831 late_ms=0 cmd_drops=0
+sample=884 ms=220752 valid=0f T10=300 RH10=798 light=0 prox=4
+accel_mg=-44,128,1518 gyro_dps10=-9,10,2 events=0
+heap_min=10984 sensor_stack=688 control_stack=831 late_ms=0 cmd_drops=0
+sample=893 ms=223002 valid=0f T10=300 RH10=799 light=0 prox=0
+accel_mg=-44,127,1520 gyro_dps10=-9,10,2 events=0
+heap_min=10984 sensor_stack=688 control_stack=831 late_ms=0 cmd_drops=0
+sample=901 ms=225002 valid=0f T10=300 RH10=798 light=0 prox=3
+accel_mg=-41,125,1519 gyro_dps10=-9,10,2 events=0
+heap_min=10984 sensor_stack=688 control_stack=831 late_ms=0 cmd_drops=0
+sample=909 ms=227002 valid=0f T10=300 RH10=798 light=0 prox=1
+accel_mg=-41,128,1525 gyro_dps10=-9,10,2 events=0
+heap_min=10984 sensor_stack=688 control_stack=831 late_ms=0 cmd_drops=0
+sample=917 ms=229002 valid=0f T10=300 RH10=797 light=0 prox=4
+accel_mg=-45,124,1519 gyro_dps10=-9,10,2 events=0
+heap_min=10984 sensor_stack=688 control_stack=831 late_ms=0 cmd_drops=0
+sample=925 ms=231002 valid=0f T10=300 RH10=798 light=0 prox=3
+accel_mg=-45,122,1519 gyro_dps10=-9,10,2 events=0
+heap_min=10984 sensor_stack=688 control_stack=831 late_ms=0 cmd_drops=0
+sample=933 ms=233002 valid=0f T10=300 RH10=798 light=0 prox=0
+accel_mg=-42,124,1524 gyro_dps10=-9,10,3 events=0
+heap_min=10984 sensor_stack=688 control_stack=831 late_ms=0 cmd_drops=0
+sample=941 ms=235002 valid=0f T10=300 RH10=797 light=0 prox=0
+accel_mg=-44,126,1520 gyro_dps10=-9,9,3 events=0
+heap_min=10984 sensor_stack=688 control_stack=831 late_ms=0 cmd_drops=0
+sample=949 ms=237002 valid=0f T10=300 RH10=797 light=0 prox=3
+accel_mg=-45,125,1520 gyro_dps10=-9,9,2 events=0
+heap_min=10984 sensor_stack=688 control_stack=831 late_ms=0 cmd_drops=0
+sample=957 ms=239002 valid=0f T10=300 RH10=797 light=0 prox=0
+accel_mg=-38,122,1517 gyro_dps10=-9,11,2 events=0
+heap_min=10984 sensor_stack=688 control_stack=831 late_ms=0 cmd_drops=0
+sample=966 ms=241252 valid=0f T10=301 RH10=797 light=0 prox=0
+accel_mg=-43,122,1515 gyro_dps10=-9,10,2 events=0
+heap_min=10984 sensor_stack=688 control_stack=831 late_ms=0 cmd_drops=0

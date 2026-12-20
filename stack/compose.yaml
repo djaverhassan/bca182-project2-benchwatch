@@ -1,0 +1,76 @@
+name: benchwatch
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2.0.22
+    restart: unless-stopped
+    ports: ["${MQTT_BIND_IP:-0.0.0.0}:1883:1883"]
+    volumes:
+      - ./mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - ./secrets/passwd:/mosquitto/config/passwd:ro
+      - ./secrets/acl:/mosquitto/config/acl:ro
+      - mqtt-data:/mosquitto/data
+  influxdb:
+    image: influxdb:2.7.12
+    restart: unless-stopped
+    ports: ["127.0.0.1:8086:8086"]
+    environment:
+      DOCKER_INFLUXDB_INIT_MODE: setup
+      DOCKER_INFLUXDB_INIT_USERNAME: admin
+      DOCKER_INFLUXDB_INIT_PASSWORD: ${INFLUX_PASSWORD:?run setup}
+      DOCKER_INFLUXDB_INIT_ORG: bca182
+      DOCKER_INFLUXDB_INIT_BUCKET: benchwatch
+      DOCKER_INFLUXDB_INIT_RETENTION: 30d
+      DOCKER_INFLUXDB_INIT_ADMIN_TOKEN: ${INFLUX_TOKEN:?run setup}
+    volumes: ["influx-data:/var/lib/influxdb2", "influx-config:/etc/influxdb2"]
+    healthcheck:
+      test: ["CMD", "influx", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+  grafana:
+    image: grafana/grafana:12.3.1
+    restart: unless-stopped
+    ports: ["127.0.0.1:3000:3000"]
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:?run setup}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      INFLUX_TOKEN: ${INFLUX_TOKEN:?run setup}
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+    depends_on:
+      influxdb: {condition: service_healthy}
+  ingestion:
+    build: ../services
+    restart: unless-stopped
+    environment:
+      MQTT_HOST: mosquitto
+      MQTT_USER: ingest
+      MQTT_PASSWORD: ${INGEST_PASSWORD:?run setup}
+      DEVICE_ID: ${DEVICE_ID:?run setup}
+      TOPIC_ROOT: ${TOPIC_ROOT:?run setup}
+      INFLUX_TOKEN: ${INFLUX_TOKEN:?run setup}
+    volumes: ["outbox-data:/data"]
+    depends_on:
+      influxdb: {condition: service_healthy}
+      mosquitto: {condition: service_started}
+  control:
+    profiles: ["tools"]
+    build: ../services
+    entrypoint: ["python", "control.py"]
+    command: ["OFF"]
+    environment:
+      MQTT_HOST: mosquitto
+      MQTT_USER: operator
+      MQTT_PASSWORD: ${OPERATOR_PASSWORD:?run setup}
+      DEVICE_ID: ${DEVICE_ID:?run setup}
+      TOPIC_ROOT: ${TOPIC_ROOT:?run setup}
+    volumes: ["../evidence:/evidence"]
+volumes:
+  mqtt-data:
+  influx-data:
+  influx-config:
+  grafana-data:
+  outbox-data:
