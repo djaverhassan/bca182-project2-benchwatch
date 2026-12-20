@@ -74,7 +74,7 @@
       "targets": [
         {
           "refId": "A",
-          "query": "from(bucket: \"benchwatch\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"bench_telemetry\" and r.device_id == \"spark01\")\n  |> filter(fn: (r) => r._field == \"temperature_c\")\n"
+          "query": "from(bucket: \"benchwatch\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"bench_telemetry\" and r.device_id == \"spark01\")\n  |> filter(fn: (r) => r._field == \"temperature_c\")\n  |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)"
         }
       ]
     },
@@ -134,7 +134,7 @@
       "targets": [
         {
           "refId": "A",
-          "query": "from(bucket: \"benchwatch\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"bench_telemetry\" and r.device_id == \"spark01\")\n  |> filter(fn: (r) => r._field == \"humidity_pct\")\n"
+          "query": "from(bucket: \"benchwatch\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"bench_telemetry\" and r.device_id == \"spark01\")\n  |> filter(fn: (r) => r._field == \"humidity_pct\")\n  |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)"
         }
       ]
     },
@@ -181,7 +181,7 @@
       "targets": [
         {
           "refId": "A",
-          "query": "from(bucket: \"benchwatch\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"bench_telemetry\" and r.device_id == \"spark01\")\n  |> filter(fn: (r) => r._field == \"light_lux\")\n"
+          "query": "from(bucket: \"benchwatch\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"bench_telemetry\" and r.device_id == \"spark01\")\n  |> filter(fn: (r) => r._field == \"light_lux\")\n  |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)"
         }
       ]
     },
@@ -228,7 +228,7 @@
       "targets": [
         {
           "refId": "A",
-          "query": "from(bucket: \"benchwatch\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"bench_telemetry\" and r.device_id == \"spark01\")\n  |> filter(fn: (r) => r._field == \"proximity\")\n"
+          "query": "from(bucket: \"benchwatch\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"bench_telemetry\" and r.device_id == \"spark01\")\n  |> filter(fn: (r) => r._field == \"proximity\")\n  |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)"
         }
       ]
     },
@@ -275,7 +275,7 @@
       "targets": [
         {
           "refId": "A",
-          "query": "from(bucket: \"benchwatch\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"bench_telemetry\" and r.device_id == \"spark01\")\n  |> filter(fn: (r) => r._field == \"accel_x_g\" or r._field == \"accel_y_g\" or r._field == \"accel_z_g\")\n"
+          "query": "from(bucket: \"benchwatch\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"bench_telemetry\" and r.device_id == \"spark01\")\n  |> filter(fn: (r) => r._field == \"accel_x_g\" or r._field == \"accel_y_g\" or r._field == \"accel_z_g\")\n  |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)"
         }
       ]
     },
@@ -322,7 +322,7 @@
       "targets": [
         {
           "refId": "A",
-          "query": "from(bucket: \"benchwatch\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"bench_telemetry\" and r.device_id == \"spark01\")\n  |> filter(fn: (r) => r._field == \"gyro_x_dps\" or r._field == \"gyro_y_dps\" or r._field == \"gyro_z_dps\")\n"
+          "query": "from(bucket: \"benchwatch\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"bench_telemetry\" and r.device_id == \"spark01\")\n  |> filter(fn: (r) => r._field == \"gyro_x_dps\" or r._field == \"gyro_y_dps\" or r._field == \"gyro_z_dps\")\n  |> aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)"
         }
       ]
     },
@@ -382,7 +382,7 @@
       "targets": [
         {
           "refId": "A",
-          "query": "from(bucket: \"benchwatch\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"bench_telemetry\" and r.device_id == \"spark01\")\n  |> filter(fn: (r) => r._field == \"motion\")\n  |> map(fn: (r) => ({r with _value: if r._value then 1 else 0}))"
+          "query": "from(bucket: \"benchwatch\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"bench_telemetry\" and r.device_id == \"spark01\")\n  |> filter(fn: (r) => r._field == \"motion\")\n  |> map(fn: (r) => ({r with _value: if r._value then 1 else 0}))\n  |> aggregateWindow(every: v.windowPeriod, fn: max, createEmpty: false)"
         }
       ]
     },
@@ -831,7 +831,7 @@
       "targets": [
         {
           "refId": "A",
-          "query": "from(bucket: \"benchwatch\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"bench_telemetry\" and r.device_id == \"spark01\")\n  |> filter(fn: (r) => r._field == \"heap_min_bytes\")\n"
+          "query": "from(bucket: \"benchwatch\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"bench_telemetry\" and r.device_id == \"spark01\")\n  |> filter(fn: (r) => r._field == \"heap_min_bytes\")\n  |> aggregateWindow(every: v.windowPeriod, fn: min, createEmpty: false)"
         }
       ]
     },
@@ -878,7 +878,7 @@
       "targets": [
         {
           "refId": "A",
-          "query": "from(bucket: \"benchwatch\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"bench_telemetry\" and r.device_id == \"spark01\")\n  |> filter(fn: (r) => r._field == \"command_drops\" or r._field == \"publish_errors\" or r._field == \"control_late_ms\")\n"
+          "query": "from(bucket: \"benchwatch\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"bench_telemetry\" and r.device_id == \"spark01\")\n  |> filter(fn: (r) => r._field == \"command_drops\" or r._field == \"publish_errors\" or r._field == \"control_late_ms\")\n  |> aggregateWindow(every: v.windowPeriod, fn: max, createEmpty: false)"
         }
       ]
     }

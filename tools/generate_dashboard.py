@@ -9,7 +9,11 @@ def query(measurement, fields, tail=""):
             f'  |> filter(fn: (r) => r._measurement == "{measurement}" and r.device_id == "spark01")\n'
             f'  |> filter(fn: (r) => {select})\n'+tail)
 
-def panel(title, fields, unit, x, y, w=12, kind="timeseries", measurement="bench_telemetry", tail="", thresholds=None):
+def panel(title, fields, unit, x, y, w=12, kind="timeseries", measurement="bench_telemetry", tail="", thresholds=None, agg="mean"):
+    if kind == "timeseries":
+        # Downsample to the panel's pixel resolution: a 30-day raw query returns ~518k rows per field.
+        # At short ranges v.windowPeriod is below the 5 s publish period, so raw points pass through.
+        tail = (tail + "\n" if tail else "") + f"  |> aggregateWindow(every: v.windowPeriod, fn: {agg}, createEmpty: false)"
     defaults = {"unit": unit, "color": {"mode": "palette-classic"},
                 "custom": {"spanNulls": False}}
     if thresholds:
@@ -33,7 +37,7 @@ panel("Acceleration XYZ — uncalibrated", [f"accel_{a}_g" for a in "xyz"], "g",
 panel("Angular velocity XYZ", [f"gyro_{a}_dps" for a in "xyz"], "degree/s", 12, 16)
 panel("Motion / tilt event", ["motion"], "bool", 0, 24, 8,
       tail='  |> map(fn: (r) => ({r with _value: if r._value then 1 else 0}))',
-      thresholds=[{"color":"green","value":None},{"color":"red","value":1}])
+      thresholds=[{"color":"green","value":None},{"color":"red","value":1}], agg="max")
 panel("Motion event count since boot", ["motion_events"], "short", 8, 24, 8, "stat", tail="  |> last()")
 panel("Sensor validity — 15 means all readings valid", ["valid"], "short", 16, 24, 8, "stat", tail="  |> last()")
 panel("Device online — status must be younger than 20 s", ["online"], "bool", 0, 32, 8, "stat", "bench_status",
@@ -46,8 +50,8 @@ panel("Last telemetry receipt (host UTC)", ["received_unix_ms"], "dateTimeAsIso"
 panel("Requested red LED state", ["requested_on"], "bool", 0, 40, 8, "stat", "bench_cmd_indicator", "  |> group(columns: [\"device_id\"])\n  |> last()")
 panel("Actual red LED state (GPIO readback)", ["output_on"], "bool", 8, 40, 8, "stat", tail="  |> group(columns: [\"device_id\"])\n  |> last()")
 panel("Local control override active", ["local_lock"], "bool", 16, 40, 8, "stat", tail="  |> group(columns: [\"device_id\"])\n  |> last()")
-panel("Minimum free RTOS heap", ["heap_min_bytes"], "bytes", 0, 48)
-panel("Fault counters", ["command_drops","publish_errors","control_late_ms"], "short", 12, 48)
+panel("Minimum free RTOS heap", ["heap_min_bytes"], "bytes", 0, 48, agg="min")
+panel("Fault counters", ["command_drops","publish_errors","control_late_ms"], "short", 12, 48, agg="max")
 
 doc = {"uid":"benchwatch", "title":"BenchWatch | Spark-1", "schemaVersion":39, "version":1,
        "refresh":"5s", "timezone":"browser", "time":{"from":"now-30m","to":"now"},
