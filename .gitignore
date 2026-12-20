@@ -1,0 +1,17 @@
+.tools/
+.pio/
+.venv/
+__pycache__/
+*.pyc
+.env
+secrets.h
+stack/secrets/
+stack/data/
+*.bin
+*.elf
+*.map
+*.o
+*.a
+.vscode/
+evidence/raw/
+*.sqlite3*
