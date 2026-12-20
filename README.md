@@ -153,6 +153,11 @@ your private network; do not expose this lab broker to the internet. The device
 transport is authenticated MQTT over TCP, **without TLS**, intended for a trusted
 isolated WPA2 lab LAN and a harmless indicator output.
 
+If another broker already uses host port 1883, add `MQTT_HOST_PORT=1884` (or another
+free port) to `stack/.env` **before** running `setup.py --wifi`. Compose publishes
+the broker on that port, `tools/run_host.py` connects to it, and setup writes it to
+`secrets.h` as `MQTT_PORT_NUMBER`. Open that port, not 1883, in the firewall.
+
 Setup generates ignored `stack/.env`, `stack/secrets/passwd`, `stack/secrets/acl`
 and `firmware/include/secrets.h`. It uses separate broker users: device, ingestion
 and operator. Anonymous access is disabled and ACLs restrict topic access. Retained

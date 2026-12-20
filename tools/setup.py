@@ -51,7 +51,8 @@ def main():
             raise SystemExit("Wi-Fi settings exceed supported RW007 limits")
         cfg = dict(WIFI_SSID=ssid,WIFI_PASSWORD=password,MQTT_HOST=host,MQTT_USER="spark",
                    MQTT_PASSWORD=values["SPARK_PASSWORD"],DEVICE_ID=values["DEVICE_ID"],TOPIC_ROOT=topic)
-        target.write_text("#pragma once\n#define MQTT_PORT_NUMBER 1883\n" +
+        port = int(values.get("MQTT_HOST_PORT", "1883"))
+        target.write_text(f"#pragma once\n#define MQTT_PORT_NUMBER {port}\n" +
                           "".join(f"#define {k} {json.dumps(v,ensure_ascii=True)}\n" for k,v in cfg.items()))
     print("Local configuration ready. Credentials are in ignored stack/.env; no secrets printed.")
     if args.prepare_only:
